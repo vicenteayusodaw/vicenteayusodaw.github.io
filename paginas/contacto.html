@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulario de contacto de Vicente Ayuso Pino.">
+  <meta name="author" content="Vicente Ayuso Pino">
+  <meta name="theme-color" content="#0e1117">
+  <title>Contacto | Vicente Ayuso</title>
+  <link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/contacto.js" defer></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a class="marca" href="../index.html"><img src="../img/logo.svg" alt="" width="37" height="37"><span>Vicente Ayuso<small>Portfolio personal</small></span></a>
+      <button class="menu" type="button" aria-label="Menú de navegación" aria-expanded="false" aria-controls="navegacion">☰</button>
+      <nav class="nav" id="navegacion" aria-label="Navegación principal"><a href="../index.html">Inicio</a><a href="../paginas/proyectos.html">Proyectos</a><a href="../paginas/sobre-mi.html">Sobre mí</a><a href="../paginas/contacto.html" aria-current="page">Contacto</a></nav>
+    </div>
+  </header>
+  <main id="contenido" class="contenedor">
+    <section class="encabezado-pagina"><p class="etiqueta">03 / Contacto</p><h1>Hablemos<span class="acento">.</span></h1><p class="subtitulo">Si tienes alguna propuesta, oportunidad de aprendizaje o quieres conocer mejor mi trabajo, puedes escribirme.</p></section>
+    <section class="seccion contacto-grid" aria-label="Formulario de contacto">
+      <div class="contacto-texto"><h2>Envíame un mensaje</h2><p>Estoy interesado en seguir aprendiendo, conocer el entorno profesional y participar en nuevos proyectos de desarrollo web.</p><div class="tarjeta"><strong class="acento">Vicente Ayuso Pino</strong><p>Estudiante de 2.º de DAW</p></div></div>
+      <form class="tarjeta formulario" id="formulario-contacto" method="post">
+        <div class="campos-dobles"><div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" required maxlength="100"></div><div class="campo"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required maxlength="254"></div></div>
+        <div class="campo"><label for="asunto">Asunto</label><input id="asunto" name="asunto" type="text" placeholder="¿Sobre qué quieres hablar?" required maxlength="150"></div>
+        <div class="campo"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje..." required minlength="10" maxlength="3000" rows="5"></textarea></div>
+        <p class="ayuda-form">Todos los campos son obligatorios.</p>
+        <button class="boton boton-primario" type="submit">Enviar mensaje <span class="flecha" aria-hidden="true">↗</span></button>
+        <p class="mensaje-form" id="mensaje-form" role="status" aria-live="polite"></p>
+        <div class="borrador" id="borrador" hidden><label for="texto-borrador">Tu mensaje preparado</label><textarea id="texto-borrador" readonly></textarea><button type="button" class="boton boton-secundario copia" id="copiar">Copiar mensaje</button></div>
+        <noscript><p>Activa JavaScript para utilizar el formulario.</p></noscript>
+      </form>
+    </section>
+  </main>
+  <footer class="pie"><div class="contenedor"><span>© 2026 Vicente Ayuso Pino</span><span>Desarrollo de Aplicaciones Web · <a href="../paginas/contacto.html">Contacto</a></span></div></footer>
+</body>
+</html>
