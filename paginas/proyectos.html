@@ -1,41 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Selección de proyectos académicos de Vicente Ayuso Pino.">
-  <meta name="author" content="Vicente Ayuso Pino">
-  <meta name="theme-color" content="#0e1117">
-  <title>Proyectos | Vicente Ayuso</title>
-  <link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyectos · Portfolio web</title>
+  <link rel="icon" href="../img/logo.svg">
+  <script src="../js/main.js"></script>
   <link rel="stylesheet" href="../css/estilos.css">
-  <script src="../js/main.js" defer></script>
   
 </head>
 <body>
-  <a class="salto" href="#contenido">Saltar al contenido</a>
-  <header class="cabecera">
-    <div class="contenedor barra">
-      <a class="marca" href="../index.html"><img src="../img/logo.svg" alt="" width="37" height="37"><span>Vicente Ayuso<small>Portfolio personal</small></span></a>
-      <button class="menu" type="button" aria-label="Menú de navegación" aria-expanded="false" aria-controls="navegacion">☰</button>
-      <nav class="nav" id="navegacion" aria-label="Navegación principal"><a href="../index.html">Inicio</a><a href="../paginas/proyectos.html" aria-current="page">Proyectos</a><a href="../paginas/sobre-mi.html">Sobre mí</a><a href="../paginas/contacto.html">Contacto</a></nav>
-    </div>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <a class="brand" href="../index.html"><img src="../img/logo.svg" width="36" height="36" alt="">Portfolio</a>
+    <nav><a href="../index.html">Inicio</a><a href="../paginas/proyectos.html" aria-current="page">Proyectos</a><a href="../paginas/sobre-mi.html">Sobre mí</a><a href="../paginas/contacto.html">Contacto</a></nav>
+    <button id="theme" hidden aria-label="Cambiar tema">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path class="moon" d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+      </svg><span></span>
+    </button>
   </header>
-  <main id="contenido" class="contenedor">
-    <section class="encabezado-pagina"><p class="etiqueta">01 / Mi trabajo</p><h1>Proyectos<span class="acento">.</span></h1><p class="subtitulo">Una pequeña selección de los proyectos en los que trabajo durante mi formación como desarrollador web.</p></section>
-    <section class="seccion" aria-label="Proyectos destacados">
-      <div class="proyectos">
-        <article class="tarjeta proyecto">
-          <div class="proyecto-visual"><img src="../img/entremanos.svg" width="640" height="360" alt="Boceto ilustrativo de EntreManos, con un listado de favores"></div>
-          <div class="proyecto-info"><p class="etiqueta">Proyecto intermodular · En equipo</p><div class="proyecto-cabecera"><h2>EntreManos</h2><span class="estado">En desarrollo</span></div><p>Plataforma web pensada para conectar a personas que necesitan ayuda con otras que pueden ofrecérsela. Trabajamos en equipo para construir una aplicación de intercambio de favores.</p><div class="chips"><span class="chip">PHP</span><span class="chip">HTML / CSS</span><span class="chip">MVC</span><span class="chip">GitLab</span></div><details class="detalle"><summary>Más sobre el proyecto</summary><ul><li>Publicación y consulta de favores.</li><li>Registro, inicio de sesión y gestión de usuarios.</li><li>Trabajo colaborativo mediante sprints y control de versiones.</li><li>Mi participación incluye el desarrollo de la publicación de favores.</li></ul></details></div>
-        </article>
-        <article class="tarjeta proyecto">
-          <div class="proyecto-visual"><img src="../img/kartera.svg" width="640" height="360" alt="Boceto ilustrativo de Kartera con gráficas y resumen financiero"></div>
-          <div class="proyecto-info"><p class="etiqueta">Proyecto individual · Cliente</p><div class="proyecto-cabecera"><h2>Kartera</h2><span class="estado">En desarrollo</span></div><p>Aplicación web de finanzas personales orientada a organizar ingresos y gastos, clasificarlos por categorías y consultar el estado de las cuentas de forma sencilla.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">Bootstrap</span><span class="chip">JSON Server</span><span class="chip">Chart.js</span></div><details class="detalle"><summary>Más sobre el proyecto</summary><ul><li>Gestión de movimientos y categorías.</li><li>Panel de resumen con gráficas.</li><li>Filtros por fechas y categorías.</li><li>Consumo de una API REST mediante Fetch.</li></ul></details></div>
-        </article>
-      </div><p class="nota">Las imágenes son bocetos ilustrativos, no capturas de las aplicaciones terminadas. Las funcionalidades describen el alcance de cada proyecto.</p>
-    </section>
-  </main>
-  <footer class="pie"><div class="contenedor"><span>© 2026 Vicente Ayuso Pino</span><span>Desarrollo de Aplicaciones Web · <a href="../paginas/contacto.html">Contacto</a></span></div></footer>
+  <main id="contenido"><h1>Proyectos<span>.</span></h1>
+  <article>
+    <div class="art wallet" aria-hidden="true"><div class="card">Kartera <i>◖◖</i><b>•••• &nbsp; •••• &nbsp; •••• &nbsp; 2026</b></div></div>
+    <div><small>01 / Individual</small><h2>Kartera</h2>
+      <p>¿En qué se me va el dinero cada mes? Hice Kartera para apuntar los gastos y los ingresos y tenerlos ordenados por categorías.</p>
+      <p>Ya puedes crear una cuenta, iniciar sesión y gestionar tus movimientos.</p>
+      <p class="tech">JavaScript · Bootstrap · Fetch · API REST</p>
+      <a class="cta" target="_blank" rel="noopener noreferrer" href="https://vicenteayusodaw.github.io/Kartera/">Abrir Kartera <span>↗</span></a>
+    </div>
+  </article>
+  <article>
+    <div class="art hands" aria-hidden="true"><div>Entre<br>Manos</div></div>
+    <div><small>02 / En equipo · En desarrollo</small><h2>EntreManos</h2>
+      <p>Es nuestro proyecto intermodular de DAW. La idea es que puedas pedir ayuda con una tarea y encontrar a alguien que pueda hacerla, gratis o a cambio de un pago.</p>
+      <p>Mi parte del trabajo incluye el formulario para publicar un favor.</p>
+      <p class="tech">PHP · HTML · CSS · MVC · GitLab</p>
+    </div>
+  </article></main>
+  <footer><span>© 2026 Vicente Ayuso Pino</span><a href="../paginas/contacto.html">Contacto ↗</a></footer>
 </body>
 </html>

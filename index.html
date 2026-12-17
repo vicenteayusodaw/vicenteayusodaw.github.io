@@ -1,42 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio de Vicente Ayuso Pino, estudiante de segundo de DAW.">
-  <meta name="author" content="Vicente Ayuso Pino">
-  <meta name="theme-color" content="#0e1117">
-  <title>Inicio | Vicente Ayuso</title>
-  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio · Portfolio web</title>
+  <link rel="icon" href="img/logo.svg">
+  <script src="js/main.js"></script>
   <link rel="stylesheet" href="css/estilos.css">
-  <script src="js/main.js" defer></script>
   
 </head>
 <body>
-  <a class="salto" href="#contenido">Saltar al contenido</a>
-  <header class="cabecera">
-    <div class="contenedor barra">
-      <a class="marca" href="index.html"><img src="img/logo.svg" alt="" width="37" height="37"><span>Vicente Ayuso<small>Portfolio personal</small></span></a>
-      <button class="menu" type="button" aria-label="Menú de navegación" aria-expanded="false" aria-controls="navegacion">☰</button>
-      <nav class="nav" id="navegacion" aria-label="Navegación principal"><a href="index.html" aria-current="page">Inicio</a><a href="paginas/proyectos.html">Proyectos</a><a href="paginas/sobre-mi.html">Sobre mí</a><a href="paginas/contacto.html">Contacto</a></nav>
-    </div>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <a class="brand" href="index.html"><img src="img/logo.svg" width="36" height="36" alt="">Portfolio</a>
+    <nav><a href="index.html" aria-current="page">Inicio</a><a href="paginas/proyectos.html">Proyectos</a><a href="paginas/sobre-mi.html">Sobre mí</a><a href="paginas/contacto.html">Contacto</a></nav>
+    <button id="theme" hidden aria-label="Cambiar tema">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path class="moon" d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+      </svg><span></span>
+    </button>
   </header>
-  <main id="contenido" class="contenedor">
-    <section class="hero">
-      <div>
-        <p class="etiqueta">Estudiante de 2.º DAW</p>
-        <h1>Hola, soy<br>Vicente <span class="acento">Ayuso.</span></h1>
-        <p class="subtitulo">Me estoy formando como desarrollador web. Disfruto creando aplicaciones útiles, aprendiendo nuevas tecnologías y convirtiendo ideas en proyectos reales.</p>
-        <div class="botones"><a class="boton boton-primario" href="paginas/proyectos.html">Ver mis proyectos <span class="flecha" aria-hidden="true">↗</span></a><a class="boton boton-secundario" href="paginas/contacto.html">Contactar</a></div>
-      </div>
-      <div class="hero-visual"><img src="img/desarrollo.svg" width="480" height="430" alt="Ilustración de un editor de código con información sobre mi formación"><div class="hero-nota mono"><span>● En formación</span><span>DESARROLLO WEB / 2026</span></div></div>
-    </section>
-    <section class="resumen" aria-label="Explorar portfolio">
-      <a class="tarjeta" href="paginas/proyectos.html"><span class="numero mono">01</span><div><h2>Proyectos</h2><p>Una selección de mi trabajo.</p></div><span class="flecha" aria-hidden="true">↗</span></a>
-      <a class="tarjeta" href="paginas/sobre-mi.html"><span class="numero mono">02</span><div><h2>Sobre mí</h2><p>Mi formación y tecnologías.</p></div><span class="flecha" aria-hidden="true">↗</span></a>
-      <a class="tarjeta" href="paginas/contacto.html"><span class="numero mono">03</span><div><h2>Contacto</h2><p>Hablemos de nuevas ideas.</p></div><span class="flecha" aria-hidden="true">↗</span></a>
-    </section>
-  </main>
-  <footer class="pie"><div class="contenedor"><span>© 2026 Vicente Ayuso Pino</span><span>Desarrollo de Aplicaciones Web · <a href="paginas/contacto.html">Contacto</a></span></div></footer>
+  <main id="contenido"><section class="cover">
+    <div><small>Desarrollo web &nbsp; / &nbsp; 2026</small>
+      <h1>Portfolio<span>.</span></h1>
+      <div class="rows"><a href="paginas/proyectos.html"><small>01</small>Proyectos<span>↗</span></a><a href="paginas/sobre-mi.html"><small>02</small>Sobre mí<span>↗</span></a><a href="paginas/contacto.html"><small>03</small>Contacto<span>↗</span></a></div>
+    </div>
+    <img class="knot" alt="" src="img/nudo.svg">
+  </section></main>
+  <footer><span>© 2026</span><a href="paginas/proyectos.html">Ver proyectos ↗</a></footer>
 </body>
 </html>

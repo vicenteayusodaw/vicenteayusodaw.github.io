@@ -1,47 +1,37 @@
-// Introduce aquí tu endpoint de Formspree para activar el envío real.
-// Ejemplo de formato: https://formspree.io/f/TU_ID
-const ENDPOINT = '';
-const formulario = document.querySelector('#formulario-contacto');
-const mensaje = document.querySelector('#mensaje-form');
-const borrador = document.querySelector('#borrador');
-const texto = document.querySelector('#texto-borrador');
-const copiar = document.querySelector('#copiar');
-const enviar = formulario.querySelector('button[type="submit"]');
-
-formulario.addEventListener('submit', async (evento) => {
+const formulario = document.querySelector('form');
+const aviso = formulario.querySelector('[role=status]');
+const boton = formulario.querySelector('button');
+formulario.addEventListener('submit', async evento => {
   evento.preventDefault();
+  if (boton.disabled) return;
+  for (const campo of formulario.querySelectorAll('input,textarea')) {
+    if (!campo.value.trim()) {
+      campo.focus();
+      aviso.textContent = 'Completa el campo sin dejarlo solo con espacios.';
+      return;
+    }
+  }
   const datos = new FormData(formulario);
-  mensaje.dataset.tipo = '';
-  if (!ENDPOINT) {
-    texto.value = `Nombre: ${datos.get('nombre')}\nCorreo: ${datos.get('email')}\nAsunto: ${datos.get('asunto')}\n\n${datos.get('mensaje')}`;
-    borrador.hidden = false;
-    mensaje.textContent = 'El envío aún no está configurado. Puedes copiar el mensaje; no se ha enviado ningún dato.';
-    return;
-  }
-  enviar.disabled = true;
-  enviar.textContent = 'Enviando…';
+  boton.disabled = true;
+  boton.textContent = 'Enviando…';
+  aviso.textContent = '';
+  const control = new AbortController();
+  const limite = setTimeout(() => control.abort(), 20000);
   try {
-    const respuesta = await fetch(ENDPOINT, {method: 'POST', body: datos, headers: {Accept: 'application/json'}});
-    if (!respuesta.ok) throw new Error('Error de envío');
-    mensaje.dataset.tipo = 'ok';
-    mensaje.textContent = 'Tu mensaje se ha enviado correctamente.';
+    const respuesta = await fetch(formulario.action, {
+      method: 'POST', headers: { Accept: 'application/json' },
+      body: datos, signal: control.signal
+    });
+    if (!respuesta.ok) throw new Error();
+    const resultado = await respuesta.json();
+    if (resultado.errors || resultado.ok === false) throw new Error();
     formulario.reset();
-    borrador.hidden = true;
-  } catch (error) {
-    mensaje.dataset.tipo = 'error';
-    mensaje.textContent = 'No se ha podido enviar. Revisa tu conexión e inténtalo de nuevo.';
+    aviso.textContent = '¡Gracias! Tu mensaje se ha enviado.';
+  } catch {
+    aviso.textContent = 'No se ha podido confirmar el envío. Puedes volver a intentarlo o escribirme por correo.';
   } finally {
-    enviar.disabled = false;
-    enviar.textContent = 'Enviar mensaje';
-  }
-});
-copiar.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(texto.value);
-    mensaje.textContent = 'Mensaje copiado. No se ha enviado.';
-  } catch (error) {
-    texto.focus();
-    texto.select();
-    mensaje.textContent = 'Selecciona y copia el texto manualmente.';
+    clearTimeout(limite);
+    boton.disabled = false;
+    boton.textContent = 'Enviar mensaje ↗';
   }
 });
